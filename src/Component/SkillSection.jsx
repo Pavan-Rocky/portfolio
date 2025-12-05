@@ -1,85 +1,106 @@
-import { useState } from "react";
-import { cn } from "../lib/utils";
+import React from "react";
 
-const skills=[
-    // BackEnd
-    {name:"Java" , level:90, category:"BackEnd"},
-    {name:"Spring Boot" , level:95, category:"BackEnd"},
-    {name:"Spring MVC" , level:92, category:"BackEnd"},
-    {name:"Spring Data JPA" , level:96, category:"BackEnd"},
-    {name:"Spring Security" , level:92, category:"BackEnd"},
-    {name:"Hibernate" , level:92, category:"BackEnd"},
-    {name:"J2EE" , level:90, category:"BackEnd"},
-
-    // DataBase
-    {name:"MySql" , level:90, category:"Databases"},
-
-    // FrontEnd
-    {name:"HTML/CSS" , level:90, category:"FrontEnd"},
-    {name:"JavaScript" , level:85, category:"FrontEnd"},
-    {name:"React.js" , level:86, category:"FrontEnd"},
-    {name:"Tilewind CSS" , level:75, category:"FrontEnd"},
-
-    // Tools
-    {name:"Git" , level:90, category:"Tools"},
-    {name:"Eclipse" , level:90, category:"Tools"},
-    {name:"IntelliJ" , level:90, category:"Tools"},
-    {name:"Maven" , level:90, category:"Tools"},
-    {name:"Postman" , level:90, category:"Tools"},
-    {name:"Docker" , level:90, category:"Tools"},
-
+// Categorized Data with CDN Logo URLs
+const skillCategories = [
+  {
+    title: "Backend Development",
+    skills: [
+      { name: "Java", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
+      { name: "Spring Boot", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" },
+      { name: "Spring Security", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original-wordmark.svg" }, // Using Spring logo as generic
+      { name: "Hibernate", logo: "https://hibernate.org/images/hibernate_icon_whitebkg.svg" },
+      { name: "J2EE", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-plain.svg" }, // Fallback to Java icon
+    ],
+  },
+  {
+    title: "Frontend Development",
+    skills: [
+      { name: "React.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+      { name: "JavaScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
+      { name: "HTML5", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
+      { name: "Tailwind CSS", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
+    ],
+  },
+  {
+    title: "Database",
+    skills: [
+      { name: "MySQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
+    ],
+  },
+  {
+    title: "Tools & DevOps",
+    skills: [
+      { name: "Git", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
+      { name: "Docker", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
+      { name: "Maven", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maven/maven-original.svg" },
+      { name: "Postman", logo: "https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" },
+      { name: "IntelliJ IDEA", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/intellij/intellij-original.svg" },
+      { name: "Eclipse", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/eclipse/eclipse-original.svg" },
+    ],
+  },
 ];
 
-const categories=["all","FrontEnd","BackEnd","Databases","Tools"]
+export const SkillSection = () => {
+  return (
+    <section id="skills" className="py-24 px-4 relative bg-background">
+      <div className="container mx-auto max-w-6xl">
+        
+        {/* Main Section Heading */}
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            My <span className="text-primary">Tech Stack</span>
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            The technologies, frameworks, and tools I use to build robust full-stack applications.
+          </p>
+        </div>
 
-export const SkillSection = () =>{
-    const [activeCategory ,setActiveCategory] =useState("all");
-    const filteredSkills = skills.filter((skill)=> 
-                                                activeCategory ==="all" || skill.category ===activeCategory);
-    return (
-        <section
-        id="skills"
-        className="py-24 px-4 relative bg-secondary/30"
-        >
-            <div className="container mx-auto max-w-5xl">
-                <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-                    My <span className="text-primary"> Skills</span>
-                </h2>
+        {/* Loop through the Categories (Backend, Frontend, etc.) */}
+        <div className="space-y-16">
+          {skillCategories.map((category, index) => (
+            <div key={index} className="w-full">
+              
+              {/* Category Title with a little decoration line */}
+              <div className="flex items-center gap-4 mb-8">
+                <h3 className="text-2xl font-bold whitespace-nowrap">{category.title}</h3>
+                <div className="h-[1px] w-full bg-border/60"></div>
+              </div>
 
-                <div className="flex flex-wrap justify-center gap-4 mb-12">
-                    {categories.map((category,key)=>(
-                        <button 
-                        key={key} 
-                        onClick={()=>setActiveCategory(category)}
-                        className={cn("px-5 py-2 rounded-full transition-colors duration-300 capitalize",
-                                       activeCategory === category ? "bg-primary" : "bg-secondary/70 text-forefround hover:bd-secondary"
-                        )}>
-                            {category}
-                        </button>
-                    ))}
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-                    {filteredSkills.map((skill,key)=>(
-                        <div 
-                        key={key}
-                        className="bg-card p-3 rounded-lg shadow-xs card-hover"
-                        >
-                            <div className="text-left mb-4">
-                                <h3 className="font-semibold text-lg text-center">{skill.name}</h3>
-                            </div>
-                            <div className="w-full bg-secondary/50 h-2 rounded-full overflow-hidden">
-                                <div className="bg-primary h-2 rounded-full origin-left animate-[grow_1.5s_ease-out" 
-                                style={{width:skill.level+"%"}} />
-                            </div>
-                            <div className="text-right">
-                                <span className="text-sm text-muted-foreground">{skill.level}%</span>
-                            </div>
-                        </div>
-                    ))}
-                </div>
+              {/* The Grid of Boxes */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                {category.skills.map((skill, skillIndex) => (
+                  <div
+                    key={skillIndex}
+                    className="
+                      group 
+                      flex flex-col items-center justify-center 
+                      p-6 
+                      bg-card border border-border/50 rounded-xl 
+                      shadow-sm 
+                      transition-all duration-300 
+                      hover:shadow-lg hover:border-primary/50 hover:-translate-y-2
+                    "
+                  >
+                    {/* Image Box */}
+                    <div className="h-16 w-16 mb-4 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                      <img
+                        src={skill.logo}
+                        alt={`${skill.name} logo`}
+                        className="h-full w-full object-contain drop-shadow-sm"
+                      />
+                    </div>
+                    
+                    {/* Skill Name */}
+                    <span className="font-semibold text-sm text-center text-foreground/80 group-hover:text-primary transition-colors">
+                      {skill.name}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
-
-        </section>
-    )
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 };

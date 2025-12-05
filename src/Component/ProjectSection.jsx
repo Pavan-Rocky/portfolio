@@ -28,15 +28,15 @@ const projects=[
     demoUrl : "#",
     githubUrl : "https://github.com/Pavan-Rocky/-Mediforesight-Predictive-Health-Analysis-Tool"
     },
-    {
-    id:4,
-    title: " Recipe Management System",
-    description : "Developed a full-stack Recipe Management System using Spring Boot and React.js, improving UI responsiveness by 30% and reducing system errors by 25% through API optimizations.",
-    image : "/Projects/bank.png",
-    tags: ["Java","J2EE","Mysql","Servlets"],
-    demoUrl : "#",
-    githubUrl : "https://github.com/Pavan-Rocky/StudentDAOApp"
-    },
+    // {
+    // id:4,
+    // title: " Recipe Management System",
+    // description : "Developed a full-stack Recipe Management System using Spring Boot and React.js, improving UI responsiveness by 30% and reducing system errors by 25% through API optimizations.",
+    // image : "/Projects/bank.png",
+    // tags: ["Java","J2EE","Mysql","Servlets"],
+    // demoUrl : "#",
+    // githubUrl : "https://github.com/Pavan-Rocky/StudentDAOApp"
+    // },
 ];
 
 export const ProjectSection = ()=>{
